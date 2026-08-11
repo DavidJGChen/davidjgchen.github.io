@@ -62,6 +62,15 @@ export const skills = [
 
 export const publications = [
 	{
+		title: 'Catastrophic Misalignment in Bandit Reward Learning',
+		authors: 'David Chen',
+		journal: 'MS&E 338',
+		time: '2025',
+		link: '/papers/misalignment.pdf',
+		thumbnail: '/images/misalignment.png',
+		abstract: 'This project explores the recently developed concept of catastrophic misalignment, in an empirical combinatorial-bandit setting. A line of work explores the idea of catastrophy arising not from malicious intent, but rather from competent execution of tasks, under misalignment to human goals. Prior theoretical work frames this in the context of superintelligent agents, and this work develops experimental and preliminary theoretical results in a simple AI alignment bandit environment. Key results include demonstration that catastrophic performance of Thompson Sampling is associated with greater competence and ability to derive certain outcomes in its environment.',
+	},
+	{
 		title: 'Exploring Bandit Algorithms',
 		authors: 'David Chen',
 		journal: 'CS 221',
