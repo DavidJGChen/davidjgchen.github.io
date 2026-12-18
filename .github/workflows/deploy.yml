@@ -26,6 +26,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Tests
+        run: npm test
       - name: Type check (astro check + tsc)
         run: npm run check
 

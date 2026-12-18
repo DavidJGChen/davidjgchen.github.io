@@ -9,6 +9,7 @@ import Head from '../components/Head.astro'
 
 import { seo, profile, template } from '../settings'
 import Footer from '../components/ui/Footer.astro'
+import Search from '../components/ui/Search.astro'
 
 type Props = {
 	title?: string
@@ -62,7 +63,8 @@ const {
 						<div class='navbar-center lg:hidden text-lg font-black'>
 							{profile.fullName}
 						</div>
-						<div class='navbar-end'>
+						<div class='navbar-end gap-3 sm:gap-4'>
+							<Search />
 							{!template.menu_left && <DarkLightController />}
 						</div>
 					</nav>
