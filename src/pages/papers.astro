@@ -2,7 +2,7 @@
 import { profile } from '@/settings'
 import Layout from "@/layouts/Layout.astro";
 import { publications } from "@/data/cv";
-import { highlightAuthor, sortByTimeDesc } from "@/lib/utils";
+import { highlightAuthor, projectAnchor, sortByTimeDesc } from "@/lib/utils";
 import {template} from "@/settings";
 
 const ALL_PAPERS = sortByTimeDesc(publications);
@@ -16,7 +16,7 @@ const { fullName } = profile
     <div class="space-y-8">
       {
         ALL_PAPERS.map((paper) => (
-          <div class="card bg-base-200">
+          <div id={projectAnchor(paper)} class="card bg-base-200 scroll-mt-8">
             <div class="card-body">
               <h2 class="card-title text-xl">
                 <a href={template.base + paper.link} class="hover:text-accent">

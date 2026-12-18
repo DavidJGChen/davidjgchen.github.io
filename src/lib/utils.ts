@@ -38,3 +38,17 @@ export function sortByTimeDesc<T extends { time: string }>(items: readonly T[]):
 		return be - ae || bs - as
 	})
 }
+
+/**
+ * Stable anchor id for a project card on /papers (e.g. "/papers#misalignment").
+ * Uses the PDF file name, falling back to a slug of the title, so ids don't
+ * shift when projects are added or reordered.
+ */
+export function projectAnchor(project: { title: string; link?: string }): string {
+	const fromLink = project.link?.split(/[?#]/)[0].split('/').pop()?.replace(/\.[a-z0-9]+$/i, '')
+	const base = fromLink || project.title
+	return base
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-+|-+$/g, '')
+}
