@@ -3,16 +3,17 @@ import Pagination from '@/components/ui/Pagination.astro'
 import Layout from '@/layouts/Layout.astro'
 import { trimExcerpt } from '@/lib/utils'
 import { template } from '@/settings'
-import { getCollection } from 'astro:content'
+import { getBlogPosts } from '@/lib/blog'
 
 export async function getStaticPaths({ paginate }): Promise<Astro.getStaticPathsResult> {
-    const blogEntries = await getCollection("blog");
+    const blogEntries = await getBlogPosts();
+    if (blogEntries.length === 0) return [];
 
     const posts = blogEntries
         .map(post => ({
             title: post.data.title,
             date: post.data.date,
-            badge: post.data.tags[0],
+            badge: post.data.tags?.[0],
             excerpt: trimExcerpt(post.data.excerpt),
             slug: `${template.base}/blog/${post.id}`,
         }))
@@ -39,9 +40,11 @@ const { page } = Astro.props
 										{post.title}
 									</a>
 								</h2>
-								<div class='badge badge-accent badge-outline p-4'>
-									{post.badge}
-								</div>
+								{post.badge && (
+									<div class='badge badge-accent badge-outline p-4'>
+										{post.badge}
+									</div>
+								)}
 							</div>
 							<time datetime={post.date} class='text-sm text-base-content/71'>
 								{new Date(post.date).toLocaleDateString('en-US', {

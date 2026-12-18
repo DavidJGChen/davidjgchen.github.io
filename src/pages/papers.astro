@@ -2,10 +2,10 @@
 import { profile } from '@/settings'
 import Layout from "@/layouts/Layout.astro";
 import { publications } from "@/data/cv";
-import { highlightAuthor } from "@/lib/utils";
+import { highlightAuthor, sortByTimeDesc } from "@/lib/utils";
 import {template} from "@/settings";
 
-const ALL_PAPERS = publications; // This will be replaced with dynamic data later
+const ALL_PAPERS = sortByTimeDesc(publications);
 const { fullName } = profile
 ---
 

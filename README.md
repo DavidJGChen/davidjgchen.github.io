@@ -35,6 +35,7 @@ before pushing.
 | Home page intro ("Currently / Previously") | `src/components/ui/Hero.astro` |
 | Interests page text | `src/pages/research.astro` |
 | Sidebar navigation and photo | `src/components/ui/Navbar.astro` |
+| Light/dark theme names (must also be listed in `tailwind.config.mjs`) | `src/settings.ts` (`lightTheme`, `darkTheme`) |
 | Photos (resized at build time) | `src/assets/` |
 | Project PDFs and thumbnails | `public/papers/`, `public/images/` |
 | Link-preview (Open Graph) image | `public/images/og.jpg` |

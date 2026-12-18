@@ -1,5 +1,5 @@
 {
-  "name": "whole-wavelength",
+  "name": "davidjgchen-github-io",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -10,17 +10,11 @@
     "update-resume": "./scripts/update-resume.sh"
   },
   "dependencies": {
-    "@astrojs/react": "^4.1.4",
     "@astrojs/rss": "^4.0.11",
     "@astrojs/sitemap": "^3.2.1",
     "@astrojs/tailwind": "^5.1.4",
-    "@types/react": "^19.0.7",
-    "@types/react-dom": "^19.0.3",
     "astro": "^5.15.9",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tailwindcss": "^3.4.17",
-    "theme-change": "^2.5.0"
+    "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.16",

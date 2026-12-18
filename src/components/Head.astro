@@ -45,29 +45,23 @@ const { title, description, image } = Astro.props
 <meta property='twitter:description' content={description} />
 <meta property='twitter:image' content={new URL(image, Astro.url)} />
 
-<!-- Theme selector scripts -->
-<script is:inline>
-  // Get stored theme or default to light
-  const getStoredTheme = () => {
-    return localStorage.getItem('theme') || 'light';
-  }
-
-  // Apply theme immediately to prevent flash
-  const theme = getStoredTheme();
-  document.documentElement.setAttribute('data-theme', theme);
-
-  // Re-apply theme after navigation
-  document.addEventListener('astro:after-swap', () => {
-    const currentTheme = getStoredTheme();
-    document.documentElement.setAttribute('data-theme', currentTheme);
-  });
-</script>
-<script>
-	import { themeChange } from 'theme-change'
-	themeChange()
-
-  // Re-initialize after Astro view transitions
-  document.addEventListener('astro:after-swap', () => {
-    themeChange(false); // false = don't persist to localStorage
-  });
+<!-- Light/dark theme: apply before first paint to avoid a flash -->
+<script is:inline define:vars={{ lightTheme: template.lightTheme, darkTheme: template.darkTheme }}>
+  const themes = { light: lightTheme, dark: darkTheme };
+  const getMode = () => {
+    const stored = localStorage.getItem('theme-mode');
+    if (stored === 'light' || stored === 'dark') return stored;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+  const applyMode = (mode) => {
+    document.documentElement.setAttribute('data-theme', themes[mode]);
+    document.documentElement.dataset.themeMode = mode;
+  };
+  window.__setThemeMode = (mode) => {
+    localStorage.setItem('theme-mode', mode);
+    applyMode(mode);
+  };
+  applyMode(getMode());
+  // Re-apply after Astro view-transition navigations swap the document.
+  document.addEventListener('astro:after-swap', () => applyMode(getMode()));
 </script>
