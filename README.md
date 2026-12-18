@@ -2,8 +2,8 @@
 
 David Chen's personal website, published at <https://davidjgchen.github.io>.
 
-It is a static [Astro](https://astro.build) site styled with Tailwind CSS and
-daisyUI, based on the
+It is a static [Astro](https://astro.build) 7 site styled with Tailwind CSS 4
+and daisyUI 5 (configured in `src/styles/global.css`), based on the
 [Astro Academia](https://github.com/maiobarbero/astro_academia) template
 (MIT License, see `LICENSE-astro-academia.txt`).
 
@@ -36,7 +36,7 @@ before pushing.
 | Home page intro ("Currently / Previously") | `src/components/ui/Hero.astro` |
 | Interests page text | `src/pages/research.astro` |
 | Sidebar navigation and photo | `src/components/ui/Navbar.astro` |
-| Light/dark theme names (must also be listed in `tailwind.config.mjs`) | `src/settings.ts` (`lightTheme`, `darkTheme`) |
+| Light/dark theme names (must also be enabled in `src/styles/global.css`) | `src/settings.ts` (`lightTheme`, `darkTheme`) |
 | Photos (resized at build time) | `src/assets/` |
 | Project PDFs and thumbnails | `public/papers/`, `public/images/` |
 | Link-preview (Open Graph) image | `public/images/og.jpg` |

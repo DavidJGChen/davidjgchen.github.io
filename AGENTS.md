@@ -60,6 +60,26 @@ The resume PDF links to these, so don't rename or move them:
 - `/papers/misalignment.pdf`
 - `/papers/stitching-paper.pdf`
 
+## Upstream template
+
+The site started as a copy of
+[Astro Academia](https://github.com/maiobarbero/astro_academia). It is not a
+git fork, and it has diverged a lot: React, the theme dropdown and other
+template parts were removed, and the footer and blog were changed.
+
+- **Based on:** `maiobarbero/astro_academia@8df23ed` (2025-12-19), plus the
+  Tailwind 4 / daisyUI 5 setup that upstream adopted in v2.0.0
+  (`553c1ce`, 2026-09-23).
+- **Process (watch and port):** don't merge upstream. When upstream publishes
+  a release (David watches the repo for releases):
+  1. Clone upstream to a temporary directory and review the diff between
+     the recorded base commit and the new release.
+  2. List the changes worth adopting and ask David which ones to take.
+  3. Port the approved changes by hand, then build, preview, and screenshot
+     the result.
+  4. After David approves the commit, update the "Based on" line above to
+     the new upstream commit, and delete the temporary clone.
+
 ## Housekeeping
 
 - Keep `README.md` and this file current when structure, commands, or rules
