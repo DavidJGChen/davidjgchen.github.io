@@ -4,7 +4,8 @@ David Chen's personal website, published at <https://davidjgchen.github.io>.
 
 It is a static [Astro](https://astro.build) site styled with Tailwind CSS and
 daisyUI, based on the
-[Astro Academia](https://github.com/maiobarbero/astro_academia) template.
+[Astro Academia](https://github.com/maiobarbero/astro_academia) template
+(MIT License, see `LICENSE-astro-academia.txt`).
 
 ## Quick start
 
