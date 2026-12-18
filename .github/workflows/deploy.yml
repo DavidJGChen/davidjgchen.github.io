@@ -15,7 +15,22 @@ permissions:
   id-token: write
 
 jobs:
+  # Type-check before building; a failure here stops the deploy.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Type check (astro check + tsc)
+        run: npm run check
+
   build:
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout your repository using git

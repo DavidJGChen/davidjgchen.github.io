@@ -4,8 +4,17 @@ import Layout from '@/layouts/Layout.astro'
 import { trimExcerpt } from '@/lib/utils'
 import { template } from '@/settings'
 import { getBlogPosts } from '@/lib/blog'
+import type { GetStaticPaths, Page } from 'astro'
 
-export async function getStaticPaths({ paginate }): Promise<Astro.getStaticPathsResult> {
+type PostSummary = {
+    title: string
+    date: string
+    badge?: string
+    excerpt: string
+    slug: string
+}
+
+export const getStaticPaths = (async ({ paginate }) => {
     const blogEntries = await getBlogPosts();
     if (blogEntries.length === 0) return [];
 
@@ -22,6 +31,10 @@ export async function getStaticPaths({ paginate }): Promise<Astro.getStaticPaths
     return paginate(posts, {
         pageSize: template.postPerPage,
     });
+}) satisfies GetStaticPaths
+
+interface Props {
+    page: Page<PostSummary>
 }
 const { page } = Astro.props
 ---

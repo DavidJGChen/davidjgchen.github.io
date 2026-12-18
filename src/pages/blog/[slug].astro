@@ -1,10 +1,10 @@
 ---
 import Layout from '@/layouts/Layout.astro'
-import {template} from '@/settings'
 import {render} from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
 import { getBlogPosts } from '@/lib/blog'
 
-export async function getStaticPaths(): Promise<Array<{ params: { slug: string }, props: { post: any } }>> {
+export async function getStaticPaths() {
     const blogEntries = await getBlogPosts();
 
     const posts = blogEntries
@@ -16,6 +16,9 @@ export async function getStaticPaths(): Promise<Array<{ params: { slug: string }
             }
     })
     return posts
+}
+interface Props {
+    post: CollectionEntry<'blog'>
 }
 const {post} = Astro.props;
 const { title, date, tags} = post.data; 
