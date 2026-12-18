@@ -6,6 +6,7 @@ import CvTimeline from '@/components/ui/CvTimeline.astro'
 import type { Experience, Education, Publication } from '../types/cv'
 import List from '@/components/ui/List.astro'
 import PublicationsList from '@/components/ui/PublicationsList.astro'
+import { profile, template } from '@/settings'
 
 let orderedExperiences: Experience[] = []
 let orderedEducations: Education[] = []
@@ -45,7 +46,18 @@ if (publications.length > 0) {
 }
 ---
 
-<Layout>
+<Layout title={`CV | ${profile.fullName}`}>
+	<div class='flex justify-end mb-8'>
+		<a
+			href={`${template.base}/David_Chen_Resume.pdf`}
+			class='btn btn-sm btn-secondary text-secondary-content'
+			target='_blank'
+			rel='noopener'
+		>
+			Full resume (PDF)
+		</a>
+	</div>
+
 	{
 		orderedEducations.length > 0 && (
 			<section class='mb-12'>
