@@ -24,7 +24,7 @@ export const social = {
 }
 
 export const template = {
-	website_url: 'https://localhost:4321', // Astro needs to know your site’s deployed URL to generate a sitemap. It must start with http:// or https://
+	website_url: 'https://davidjgchen.github.io', // Astro needs to know your site’s deployed URL to generate a sitemap. It must start with http:// or https://
 	menu_left: false,
 	transitions: true,
 	lightTheme: 'light', // Select one of the Daisy UI Themes or create your own
@@ -37,5 +37,5 @@ export const template = {
 export const seo = {
 	default_title: 'David Chen | MSCS',
 	default_description: 'David Chen is a Master\'s student in Computer Science at Stanford University, studying artificial intelligence and statistics. He is especially interested in machine learning theory, and is currently learning more about statistics, decision-making under uncertainty, and combinatorial optimization.',
-	default_image: '/images/astro-academia.png',
+	default_image: '/images/og.jpg',
 }

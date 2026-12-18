@@ -31,6 +31,7 @@ const {fullName, title, institute, profilePicture} = Astro.props
   <!-- Add your profile image -->
   <Image
     src={profilePicture}
+    width={576}
     alt={fullName}
     class='w-full h-full mask mask-circle size-44'
   />
