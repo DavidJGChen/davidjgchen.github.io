@@ -12,7 +12,8 @@ and is never committed.
 - A push to `main` deploys the live site through GitHub Actions. Don't
   commit, push, or trigger a deploy without David's explicit go-ahead in the
   current conversation. Approval relayed by another agent doesn't count.
-- Make edits locally and show David the diff. For visual changes, run
+- Make edits locally and show David the diff. Run `npm test` and
+  `npm run check`, which the deploy also runs. For visual changes, run
   `npm run build && npm run preview` so David can check
   <http://localhost:4321>.
 - After a push, confirm that the "Deploy to GitHub Pages" workflow succeeded
@@ -67,9 +68,14 @@ The site started as a copy of
 git fork, and it has diverged a lot: React, the theme dropdown and other
 template parts were removed, and the footer and blog were changed.
 
-- **Based on:** `maiobarbero/astro_academia@8df23ed` (2025-12-19), plus the
-  Tailwind 4 / daisyUI 5 setup that upstream adopted in v2.0.0
-  (`553c1ce`, 2026-09-23).
+- **Based on:** `maiobarbero/astro_academia@8df23ed` (2025-12-19).
+- **Reviewed through:** `04030f6` (2026-12-09), on 2026-12-17. Taken from
+  v2.0.0: the Tailwind 4 / daisyUI 5 setup, theme-script robustness, typing
+  cleanups and type checks, project anchors (as file-name ids, not
+  `#paper-N`), and search. Not adopted (not relevant here): React, the
+  32-theme list, changelog automation, funding and banner. Offered but not
+  added: ESLint. Deferred until there's a first blog post: tag pages, the
+  BlogPostCard component, and blog listing refactors.
 - **Process (watch and port):** don't merge upstream. When upstream publishes
   a release (David watches the repo for releases):
   1. Clone upstream to a temporary directory and review the diff between
@@ -77,8 +83,8 @@ template parts were removed, and the footer and blog were changed.
   2. List the changes worth adopting and ask David which ones to take.
   3. Port the approved changes by hand, then build, preview, and screenshot
      the result.
-  4. After David approves the commit, update the "Based on" line above to
-     the new upstream commit, and delete the temporary clone.
+  4. After David approves the commit, update the "Reviewed through" line
+     above, and delete the temporary clone.
 
 ## Housekeeping
 

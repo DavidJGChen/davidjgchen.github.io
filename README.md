@@ -15,13 +15,16 @@ npm ci             # install dependencies
 npm run dev        # dev server with live reload at http://localhost:4321
 npm run build      # production build into dist/
 npm run preview    # serve dist/ locally, exactly as it will be published
+npm test           # unit tests (search)
+npm run check      # type check (astro check + tsc)
 ```
 
 ## Deploying
 
 A push to `main` publishes the site. The GitHub Actions workflow
-`.github/workflows/deploy.yml` builds it with `withastro/action` and deploys
-it to GitHub Pages, usually within a couple of minutes. You can also run it
+`.github/workflows/deploy.yml` first runs `npm test` and `npm run check`; if
+they pass, it builds with `withastro/action` and deploys to GitHub Pages,
+usually within a couple of minutes. A failing check stops the deploy. You can also run it
 by hand from the Actions tab.
 
 There is no staging environment, so run `npm run build && npm run preview`
@@ -53,6 +56,16 @@ are in `src/components/Head.astro`.
 
 Keep the list newest-first. The home page and Projects page show entries in
 file order. The CV page also sorts them by `time`.
+
+Each project card gets a stable anchor from its PDF file name, e.g.
+`/papers#misalignment`.
+
+### Search
+
+The search dialog (top bar, Ctrl/⌘ K) uses an index built at build time by
+`src/pages/search-index.json.ts`, covering projects and any blog posts. The
+code is in `src/components/ui/Search.astro` and `src/lib/search*.ts`. New
+projects and posts are picked up automatically.
 
 ### Blog
 
